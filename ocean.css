@@ -61,3 +61,39 @@ footer span{width:100%}.play{font-size:clamp(20px,5.7vw,27px);gap:10px}
 @media(prefers-reduced-motion:reduce){.play{transition:none}.play:hover{transform:none}}
 
 @media (min-width:541px) and (max-width:760px){.intro{padding-top:0}header{background-size:100% 100%,100% auto}.pitch{margin-top:calc(119vw - 307px)}}
+.byline,.byline .author,.byline .network{display:flex;align-items:center;text-decoration:none}
+.byline{background:#031e32ed;gap:7px;padding:9px 12px;border-radius:20px;width:fit-content;max-width:100%;line-height:1.23;font-size:18px;font-weight:650;color:white;text-shadow:none}
+.byline .author{gap:11px;margin-right:5px;color:white}
+.byline .author div{display:block}
+.byline .author:hover b{text-decoration:underline}
+.byline b{color:var(--aqua)}
+.byline img{border-radius:50%;border:2px solid var(--aqua);object-fit:cover}
+.byline .network{background:#144563;color:white;width:42px;height:42px;justify-content:center;border-radius:12px}
+.byline .network:hover{background:#22638a;color:var(--sun)}
+header .byline{position:absolute;right:4vw;bottom:8%}
+.playing nav{height:63px;justify-content:start;padding:0 1.3vw;gap:2vw}
+.playing .byline{margin-left:auto;padding:0;background:none}
+@media(max-width:760px){
+ header .byline{position:relative;right:auto;bottom:auto;margin:12px auto 0}
+ .playing nav span{display:none}
+ .byline{font-size:16px}
+}
+@media(max-width:620px){
+ .playing nav{height:58px;padding:0 6px;font-size:16px}
+ .playing #full{font-size:0;padding:3px}
+ .playing #full:after{content:"⛶";font:24px system-ui}
+ .playing .byline{font-size:14px;gap:4px}
+ .playing .byline img{width:36px;height:36px}
+ .playing .byline .author{gap:6px;margin:0}
+ .playing .network{width:34px;height:38px}
+ .playing .network svg{width:20px}
+}
+@media(max-width:410px){
+ header .byline{padding:5px;gap:4px;font-size:15px}
+ header .byline img{width:38px;height:38px}
+ header .byline .author{gap:6px;margin:0}
+ header .byline .network{width:36px;height:36px}
+ .playing nav{height:82px;flex-wrap:wrap;justify-content:space-between;gap:0;padding:0 12px}
+ .playing .byline{width:100%;justify-content:center;gap:10px;font-size:16px}
+}
+@media(max-height:480px) and (min-width:621px){.playing nav{height:48px}.playing .byline{font-size:15px}.playing .byline img{width:38px;height:38px}}

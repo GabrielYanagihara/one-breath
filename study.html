@@ -14,7 +14,7 @@ nav a{color:var(--aqua)}
 nav span{font:20px Sea,sans-serif}
 button{font:inherit;background:transparent;color:var(--sun);border:none;cursor:pointer;padding:7px}
 main{flex:1;min-height:0;position:relative}
-canvas{display:block;height:100%;width:100%;outline:none;touch-action:none;background:#042234}
+canvas{cursor:crosshair;display:block;height:100%;width:100%;outline:none;touch-action:none;background:#042234}
 #load{position:absolute;inset:0;background:linear-gradient(#05243742,#032439ef),url(reef.jpg) 86% center/cover;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:6vh 5% max(6vh,28px);text-align:center;text-shadow:0 2px 5px #042234}
 #load[hidden],[hidden]{display:none}
 h1{font-size:clamp(34px,5.5vw,86px);line-height:1}
@@ -25,8 +25,20 @@ progress{accent-color:var(--sun);height:16px;width:min(400px,75%);margin:18px 0 
 @media(max-height:480px){nav{height:36px}#load{padding-bottom:22px}}
 </style>
 </head>
-<body>
-<nav><a href="./">← Home</a><span>Study Mode</span><button hidden id="full">Full screen ⛶</button></nav>
+<body class="playing">
+<nav><a href="./">← Home</a><span>Study Mode</span><button hidden aria-label="Full screen" id="full">Full screen ⛶</button><div class="byline" aria-label="Creator links">
+  <a class="author" href="https://www.gabrielyanagihara.com/" target="_blank" rel="noopener" aria-label="Gabriel Yanagihara’s website">
+    <img src="Gabriel.png" width="46" height="46" alt="Gabriel Yanagihara">
+    <div>Made with AI by @GabrielMY<br><b>GabrielYanagihara.com</b></div>
+  </a>
+  <a class="network" href="https://www.linkedin.com/in/gabrielyanagihara/" aria-label="LinkedIn" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zM9 8h4v2c1-1.7 2.4-2.4 4.3-2.4 3.4 0 4.7 2.2 4.7 6V22h-4.2v-7.6c0-1.8-.4-3.1-2.2-3.1-1.9 0-2.5 1.5-2.5 3.4V22H9z"/></svg>
+  </a>
+  <a class="network" href="https://www.instagram.com/gabrielmy/" aria-label="Instagram" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6.4" r="1.35" stroke="none" fill="currentColor"/></svg>
+  </a>
+</div>
+</nav>
 <main>
 <canvas id="reef" tabindex="0" aria-label="Study Mode. Tap the named fish to photograph it. Study sheet pauses the clock."></canvas>
 <div id="load"><h1>Hanauma Bay</h1>
