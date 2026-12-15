@@ -22,10 +22,10 @@ function fail(error) {
 async function play(){
   const canvas=get('reef')
   if(!window.WebGL2RenderingContext || typeof createUnityInstance!=='function') throw new Error('Unity or WebGL unavailable')
-  const files=["reef-0.bin","reef-1.bin","reef-2.bin","reef-3.bin","reef-4.bin","reef-5.bin"]
+  const files=["reef-0.bin","reef-1.bin","reef-2.bin","reef-3.bin","reef-4.bin","reef-5.bin","reef-6.bin","reef-7.bin"]
   let count=0
   const data=await Promise.all(files.map(async file=>{
-    const res=await fetch(file)
+    const res=await fetch(file+"?v=96-1")
     if (!res.ok) throw new Error(file+' '+res.status)
     const bytes=await res.blob()
     advance(++count*48/files.length)
@@ -34,8 +34,8 @@ async function play(){
   const url=URL.createObjectURL(new Blob(data,{type:'application/octet-stream'}))
   try {
     await createUnityInstance(canvas,{
-      dataUrl:url,frameworkUrl:'Player.framework.js.unityweb',codeUrl:'Player.wasm.unityweb',
-      companyName:'Gabriel Yanagihara',productName:'One Breath Freediver Study',productVersion:'1.0',
+      dataUrl:url,frameworkUrl:'Player.framework.js.unityweb?v=96-1',codeUrl:'Player.wasm.unityweb?v=96-1',
+      companyName:'Gabriel Yanagihara',productName:'One Breath Freediver Study',productVersion:'1.1',
       devicePixelRatio:Math.min(window.devicePixelRatio || 1,1.5),
       showBanner:(message,type)=>type==='error'?fail(message):console.warn(message)
     },n=>advance(48+52*n))
